@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오늘의 급식 - 스마트 학교 급식 정보 앱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-container">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 22H22L12 2Z" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 6L5.5 19H18.5L12 6Z" fill="url(#logo-grad-fill)"/>
+          <defs>
+            <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FF5E62"/>
+              <stop offset="1" stop-color="#FF9966"/>
+            </linearGradient>
+            <linearGradient id="logo-grad-fill" x1="5.5" y1="6" x2="18.5" y2="19" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FF5E62" stop-opacity="0.2"/>
+              <stop offset="1" stop-color="#FF9966" stop-opacity="0.8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <h1>스마트 급식 알리미</h1>
+      </div>
+      <p class="subtitle">나이스(NEIS) 데이터를 기반으로 한 맞춤형 학교 급식 정보</p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-navigation">
+      <button class="tab-button active" data-tab="tab-meal">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+        <span>급식 조회</span>
+      </button>
+      <button class="tab-button" data-tab="tab-allergy">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <span>알러지 설정</span>
+      </button>
+    </nav>
+
+    <!-- App Content -->
+    <main class="app-content">
+      <!-- Tab 1: Meal Search -->
+      <section id="tab-meal" class="tab-pane active">
+        <!-- School Search Section -->
+        <div class="glass-card search-card">
+          <div class="search-title-row">
+            <h2>학교 검색 및 날짜 선택</h2>
+          </div>
+          <div class="search-inputs">
+            <div class="input-group">
+              <label for="school-search-input">학교 이름</label>
+              <div class="input-with-button">
+                <input type="text" id="school-search-input" placeholder="예: 서울고등학교" autocomplete="off">
+                <button id="btn-search-school" class="btn-primary">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  검색
+                </button>
+              </div>
+              <ul id="school-search-results" class="search-results-list hidden"></ul>
+            </div>
+            
+            <div class="input-group">
+              <label for="meal-date-input">급식 날짜</label>
+              <input type="date" id="meal-date-input">
+            </div>
+          </div>
+
+          <div id="selected-school-info" class="selected-school-info hidden">
+            <span class="badge">선택된 학교</span>
+            <span id="txt-selected-school-name" class="school-name">학교를 선택해주세요.</span>
+            <span id="txt-selected-school-region" class="school-region"></span>
+          </div>
+        </div>
+
+        <!-- Meal Display Section -->
+        <div class="meal-results-container">
+          <div id="meal-loader" class="loader-container hidden">
+            <div class="spinner"></div>
+            <p>급식 정보를 가져오는 중입니다...</p>
+          </div>
+          
+          <div id="meal-empty-state" class="empty-state">
+            <svg viewBox="0 0 24 24" width="64" height="64" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+              <line x1="9" y1="9" x2="9.01" y2="9"></line>
+              <line x1="15" y1="9" x2="15.01" y2="9"></line>
+            </svg>
+            <h3>조회된 급식 정보가 없습니다</h3>
+            <p>학교를 먼저 검색하고 날짜를 설정하여 급식을 조회해보세요.</p>
+          </div>
+
+          <div id="meal-cards-wrapper" class="meal-cards-wrapper hidden">
+            <!-- Dynamic meal cards (Breakfast, Lunch, Dinner) will be inserted here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Allergy Settings -->
+      <section id="tab-allergy" class="tab-pane">
+        <div class="glass-card allergy-card">
+          <div class="allergy-header">
+            <h2>나의 알러지 유발 성분 설정</h2>
+            <p>자신에게 알러지를 유발하는 성분을 체크해주세요. 급식 메뉴에 해당 성분이 포함되어 있으면 빨간색으로 경고 표시됩니다.</p>
+          </div>
+
+          <div class="allergy-grid" id="allergy-checkbox-container">
+            <!-- Dynamic allergy items will be generated here -->
+          </div>
+
+          <div class="allergy-actions">
+            <button id="btn-save-allergy" class="btn-success">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              알러지 정보 저장하기
+            </button>
+            <button id="btn-reset-allergy" class="btn-outline">초기화</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer-info">
+      <p>© 2026 스마트 급식 알리미. Powered by NEIS Open API</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
